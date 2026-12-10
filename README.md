@@ -99,9 +99,16 @@ address). Problems are written to the PHP error log.
 On the web server, with the repository in `/var/www/gdesk`:
 
 ```
-npm ci && npm run build
-composer install --no-dev -d server
-cp server/config.example.php server/config.php     # first time only; then fill it in
+./deploy.sh
+```
+
+It installs the packages, builds the pages into `dist/` and installs what the
+contact form needs in `server/vendor/`. It does not fetch the repository
+(`git pull` first) and changes nothing outside this folder. The first time,
+also:
+
+```
+cp server/config.example.php server/config.php     # then fill it in
 chown -R www-data server/var
 ```
 
