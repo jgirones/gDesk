@@ -63,8 +63,9 @@ each new version to the `download/` folder with that name:
 cp gDeskPoint-26.344.4-x64.msi /var/www/gdesk/download/gDeskPoint-x64.msi
 ```
 
-That folder is served from outside `dist/`, so building again does not
-remove the installer.
+That folder is outside `dist/`, so building again does not remove the
+installer; `deploy.sh` links it as `dist/download`, so it is served at
+`/download/` with `dist/` as the web root and no extra web-server settings.
 
 ## Contact form
 
@@ -112,8 +113,8 @@ cp server/config.example.php server/config.php     # then fill it in
 chown -R www-data server/var
 ```
 
-`deploy/nginx.conf.example` is an nginx site for it: `dist/` as the root,
-`/download/` taken from the `download/` folder and PHP only for the contact form.
+`deploy/nginx.conf.example` is an nginx site for it: `dist/` as the root and
+PHP only for the contact form.
 
 ## Licences
 

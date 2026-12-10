@@ -19,6 +19,10 @@ composer install --no-dev --no-interaction --optimize-autoloader --working-dir=s
 
 mkdir -p server/var download
 
+# The installer stays in download/, outside dist/, so that building again does
+# not delete it; this link makes it reachable at /download/ with dist/ as root.
+ln -sfn ../download dist/download
+
 echo
 echo "Done: dist/ is ready."
 [ -f server/config.php ] || echo "Note: server/config.php is missing. Copy server/config.example.php and fill it in, or the contact form will not send."
