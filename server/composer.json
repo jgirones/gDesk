@@ -1,0 +1,13 @@
+{
+    "name": "gdesk/web-contact",
+    "description": "Contact form endpoint of the gDesk website",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "symfony/mailer": "^7.3"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

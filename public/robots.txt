@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gdeskpoint.medixxi.com/sitemap.xml

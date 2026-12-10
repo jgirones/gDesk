@@ -1,0 +1,50 @@
+# Example of an nginx site for the gDesk website.
+# Assumes the repository is in /var/www/gdesk and PHP-FPM 8.3 is installed.
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name gdeskpoint.medixxi.com;
+
+    ssl_certificate     /etc/letsencrypt/live/gdeskpoint.medixxi.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/gdeskpoint.medixxi.com/privkey.pem;
+
+    root /var/www/gdesk/dist;
+    index index.html;
+
+    # Pages: "/", "/ca/", "/en/".
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Files with a fingerprint in their name never change.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # The gDeskPoint installer, kept outside `dist` so a new build does not remove it.
+    location /download/ {
+        alias /var/www/gdesk/download/;
+        add_header Cache-Control "no-cache";
+    }
+
+    # The contact form: the only PHP that runs.
+    location = /api/contact.php {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/api/contact.php;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        client_max_body_size 64k;
+    }
+    location /api/ {
+        return 404;
+    }
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name gdeskpoint.medixxi.com;
+    return 301 https://$host$request_uri;
+}
