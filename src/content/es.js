@@ -2,7 +2,8 @@ export default {
   meta: {
     title: 'gDesk · Escritorio remoto con servidor propio',
     description:
-      'gDesk conecta los ordenadores Windows de tu organización para controlarlos a distancia: pantalla, teclado, archivos y sonido, con tu propio servidor y cifrado de extremo a extremo.',
+      'Escritorio remoto para Windows con tu propio servidor: controla los equipos de tu organización con cifrado de extremo a extremo y sin abrir puertos.',
+    imageAlt: 'gDesk: soporte remoto en tu propio servidor',
   },
   nav: {
     features: 'Funciones',
@@ -14,6 +15,7 @@ export default {
     demo: 'Solicitar demo',
     menu: 'Menú',
     language: 'Idioma',
+    footer: 'Pie de página',
     skip: 'Saltar al contenido',
   },
   hero: {

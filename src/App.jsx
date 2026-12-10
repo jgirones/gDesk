@@ -231,7 +231,7 @@ export default function App({ lang }) {
             <a className="brand" href="#top"><Logo /><span>gDesk</span></a>
             <p>{t.footer.tagline}</p>
           </div>
-          <nav aria-label="Footer">
+          <nav aria-label={t.nav.footer}>
             <a href="#features">{t.nav.features}</a>
             <a href="#everything">{t.nav.everything}</a>
             <a href="#security">{t.nav.security}</a>

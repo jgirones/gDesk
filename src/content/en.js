@@ -2,7 +2,8 @@ export default {
   meta: {
     title: 'gDesk · Remote desktop on your own server',
     description:
-      'gDesk connects the Windows computers of your organization so you can control them remotely: screen, keyboard, files and sound, with your own server and end-to-end encryption.',
+      'Remote desktop for Windows on your own server: control the computers of your organization with end-to-end encryption and no ports to open.',
+    imageAlt: 'gDesk: remote support on your own server',
   },
   nav: {
     features: 'Features',
@@ -14,6 +15,7 @@ export default {
     demo: 'Request a demo',
     menu: 'Menu',
     language: 'Language',
+    footer: 'Footer',
     skip: 'Skip to content',
   },
   hero: {

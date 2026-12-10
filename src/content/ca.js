@@ -2,7 +2,8 @@ export default {
   meta: {
     title: 'gDesk · Escriptori remot amb servidor propi',
     description:
-      'gDesk connecta els ordinadors Windows de la teva organització per controlar-los a distància: pantalla, teclat, fitxers i so, amb el teu propi servidor i xifratge d’extrem a extrem.',
+      'Escriptori remot per a Windows amb el teu propi servidor: controla els equips de la teva organització amb xifratge d’extrem a extrem i sense obrir ports.',
+    imageAlt: 'gDesk: suport remot al teu propi servidor',
   },
   nav: {
     features: 'Funcions',
@@ -14,6 +15,7 @@ export default {
     demo: 'Sol·licitar demo',
     menu: 'Menú',
     language: 'Idioma',
+    footer: 'Peu de pàgina',
     skip: 'Saltar al contingut',
   },
   hero: {

@@ -16,8 +16,9 @@ on the server is a small PHP script that sends the contact form by e-mail.
 | `src/site.js` | Public address, languages, download address, address of the contact form |
 | `src/App.jsx`, `src/components/` | Sections of the page, the contact form and the drawings of the gDeskPoint windows |
 | `src/styles.css`, `src/mockups.css` | Look of the page and of the drawn windows |
-| `scripts/prerender.mjs` | Writes one HTML page per language, and `sitemap.xml` |
-| `public/` | Files copied as they are (`favicon.svg`, `robots.txt`, `api/contact.php`) |
+| `scripts/prerender.mjs` | Writes one HTML page per language with its search and sharing data, `sitemap.xml` and `robots.txt` |
+| `scripts/make-images.cjs` | Draws the icons and the sharing images in `public/` |
+| `public/` | Files copied as they are: icons, sharing images, `site.webmanifest`, `api/contact.php` |
 | `server/` | The contact form: `contact.php`, its settings, the e-mail templates and their texts |
 | `download/` | Where the gDeskPoint installer goes on the web server |
 | `deploy/nginx.conf.example` | Example nginx site |
@@ -52,6 +53,39 @@ English, and are in `src/components/Mockups.jsx`.
 The first language of `languages` in `src/site.js` is the one served at `/`.
 Visitors are not redirected by the language of their browser: they choose
 with the selector in the header.
+
+## Search engines and sharing
+
+`npm run build` writes into every page, in its language:
+
+* title, description, canonical address and the links to the other two
+  languages (`hreflang`);
+* Open Graph and Twitter data, with a 1200×630 image per language
+  (`public/og-es.png`, `og-ca.png`, `og-en.png`), for links shared in
+  messaging apps and social networks;
+* structured data (schema.org): the website, the page, gDeskPoint as a
+  Windows application with its download address, and the questions.
+
+It also writes `sitemap.xml` (the three pages with their alternates and the
+build date) and `robots.txt` (everything allowed except `/api/`, with the
+address of the sitemap). Both take the public address from `url` in
+`src/site.js`.
+
+Icons: `favicon.ico`, `favicon.svg`, `favicon-96x96.png`,
+`apple-touch-icon.png` and, for `site.webmanifest`, `icon-192.png`,
+`icon-512.png` and `icon-maskable-512.png`.
+
+The icons and the sharing images are kept in the repository. After changing
+the logo, the hero texts or the public address, draw them again (needs
+Playwright with Chromium):
+
+```
+npm install --no-save playwright && npx playwright install chromium
+node scripts/make-images.cjs
+```
+
+Once the site is online, register it in Google Search Console and Bing
+Webmaster Tools and submit `https://<address>/sitemap.xml` there.
 
 ## Download
 

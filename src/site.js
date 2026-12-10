@@ -6,11 +6,13 @@ export const site = {
   contactEndpoint: '/api/contact.php',
   // The gDeskPoint installer. Copy the MSI of each new version to this path.
   downloadUrl: '/download/gDeskPoint-x64.msi',
+  // Name of the product in search results and when the page is shared.
+  name: 'gDesk',
   // The first language is the one served at "/"; the others at "/<code>/".
   languages: [
-    { code: 'es', label: 'Español', short: 'ES' },
-    { code: 'ca', label: 'Català', short: 'CA' },
-    { code: 'en', label: 'English', short: 'EN' },
+    { code: 'es', label: 'Español', short: 'ES', locale: 'es_ES' },
+    { code: 'ca', label: 'Català', short: 'CA', locale: 'ca_ES' },
+    { code: 'en', label: 'English', short: 'EN', locale: 'en_US' },
   ],
 };
 
